@@ -13,10 +13,10 @@ export class ApiError extends Error {
 
 export const fetchApi = async (endpoint: string, options: RequestInit = {}) => {
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-  
+
   const headers = new Headers(options.headers);
   headers.set('Content-Type', 'application/json');
-  
+
   if (token) {
     headers.set('Authorization', `Bearer ${token}`);
   }
@@ -31,7 +31,7 @@ export const fetchApi = async (endpoint: string, options: RequestInit = {}) => {
   try {
     data = text ? JSON.parse(text) : {};
   } catch (e) {
-    data = { message: text || response.statusText };
+    data = { message: text || response.statusText }; // creating an string . and if error occurs it return this message
   }
 
   if (!response.ok) {

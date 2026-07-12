@@ -10,15 +10,15 @@ export const register = async (req: Request, res: Response) => {
   try {
     const validatedData = registerSchema.parse(req.body);
     const { firstName, lastName, email, phone, password, role } = validatedData;
-    
+
     // Check if user exists
     const existingUser = await User.findOne({ $or: [{ email }, { phone }] });
     if (existingUser) {
       return res.status(400).json({ success: false, message: 'User already exists with this email or phone' });
     }
-    
+
     const passwordHash = await bcrypt.hash(password, 12);
-    
+
     // Default to Citizen for public registration
     const userRole = role || Role.CITIZEN;
     let user;
@@ -40,15 +40,6 @@ export const register = async (req: Request, res: Response) => {
     }
 
     const token = generateToken(user._id as any, user.role);
-    const refreshToken = generateToken(user._id as any, user.role, true);
-    
-    // Set refresh token in HttpOnly cookie
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-    });
 
     res.status(201).json({
       success: true,
@@ -64,10 +55,10 @@ export const register = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ 
-        success: false, 
+      return res.status(400).json({
+        success: false,
         message: 'Validation failed: ' + error.errors.map((e: any) => `${e.path.join('.')}: ${e.message}`).join(', '),
-        errors: error.errors 
+        errors: error.errors
       });
     }
     console.error('Registration error:', error);
@@ -79,26 +70,18 @@ export const login = async (req: Request, res: Response) => {
   try {
     const validatedData = loginSchema.parse(req.body);
     const { email, password } = validatedData;
-    
+
     const user = await User.findOne({ email });
     if (!user) {
-      return res.status(401).json({ success: false, message: 'Invalid credentials' });
+      return res.status(401).json({ success: false, message: 'User Not Found' });
     }
-    
+
     const isMatch = await bcrypt.compare(password, user.passwordHash);
     if (!isMatch) {
       return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
-    
+
     const token = generateToken(user._id as any, user.role);
-    const refreshToken = generateToken(user._id as any, user.role, true);
-    
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000
-    });
 
     res.status(200).json({
       success: true,
@@ -138,7 +121,7 @@ export const updateProfile = async (req: any, res: Response) => {
   try {
     const validatedData = updateProfileSchema.parse(req.body);
     const { firstName, lastName, phone, password } = validatedData;
-    
+
     const user = await User.findById(req.user.id);
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found' });
@@ -147,13 +130,13 @@ export const updateProfile = async (req: any, res: Response) => {
     if (firstName) user.firstName = firstName;
     if (lastName) user.lastName = lastName;
     if (phone) user.phone = phone;
-    
+
     if (password) {
       user.passwordHash = await bcrypt.hash(password, 12);
     }
-    
+
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       data: {
@@ -167,10 +150,10 @@ export const updateProfile = async (req: any, res: Response) => {
     });
   } catch (error: any) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ 
-        success: false, 
+      return res.status(400).json({
+        success: false,
         message: 'Validation failed: ' + error.errors.map((e: any) => `${e.path.join('.')}: ${e.message}`).join(', '),
-        errors: error.errors 
+        errors: error.errors
       });
     }
     console.error('Update profile error:', error);

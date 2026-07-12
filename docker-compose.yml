@@ -31,7 +31,6 @@ services:
       - MONGO_URI=mongodb://mongo:27017/securenet
       - REDIS_URL=redis://redis:6379
       - JWT_SECRET=supersecret_dev_key
-      - JWT_REFRESH_SECRET=supersecret_dev_refresh_key
     depends_on:
       - mongo
       - redis

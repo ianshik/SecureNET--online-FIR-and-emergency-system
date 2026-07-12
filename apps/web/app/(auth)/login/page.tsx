@@ -33,14 +33,14 @@ export default function LoginPage() {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
-      
+
       const role = res.data.role;
-      
+
       if (isAdminMode && role !== "AUTHORITY") {
-        throw new Error("Invalid credentials");
+        throw new Error("USER IS NOT AN ADMIN");
       }
       if (!isAdminMode && role === "AUTHORITY") {
-        throw new Error("Invalid credentials");
+        throw new Error("USER REQUIRES ADMIN PRIVILEGES");
       }
 
       login(res.data, res.data.token);
@@ -60,8 +60,8 @@ export default function LoginPage() {
             {isAdminMode ? 'ADMIN CLEARANCE' : 'AUTHENTICATE'}
           </h1>
           <p className="text-sm text-muted font-medium">
-            {isAdminMode 
-              ? 'Enter master credentials to access the Authority network.' 
+            {isAdminMode
+              ? 'Enter master credentials to access the Authority network.'
               : 'Enter your credentials to access the secure network.'}
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-8 pt-6 border-t border-surface-border text-center">
-          <button 
+          <button
             type="button"
             onClick={() => {
               setIsAdminMode(!isAdminMode);
@@ -131,9 +131,11 @@ export default function LoginPage() {
       <div className="mt-8 p-5 rounded-md text-xs bg-surface border border-surface-border text-muted">
         <strong className="text-white font-heading tracking-widest uppercase">TEST CLEARANCES:</strong>
         <div className="mt-3 space-y-1.5 font-mono">
+          <div><span className="text-accent">CTL</span>: control@securenet.com / password123</div>
           <div><span className="text-accent">CIT</span>: citizen@securenet.com / password123</div>
           <div><span className="text-accent">OFC</span>: officer@securenet.com / password123</div>
-          <div><span className="text-accent">CTL</span>: control@securenet.com / password123</div>
+
+
         </div>
       </div>
     </>
