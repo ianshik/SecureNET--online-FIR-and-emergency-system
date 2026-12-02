@@ -32,14 +32,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: getStoredUser(),
   token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
   isAuthenticated: typeof window !== 'undefined' ? !!localStorage.getItem('token') : false,
-  
+
   login: (user, token) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(user));
     document.cookie = `auth_token=${token}; path=/; max-age=604800; SameSite=Strict`;
     set({ user, token, isAuthenticated: true });
   },
-  
+
   updateUser: (updatedUser: Partial<User>) => {
     set((state) => {
       if (!state.user) return state;

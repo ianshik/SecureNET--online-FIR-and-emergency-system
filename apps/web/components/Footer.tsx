@@ -17,7 +17,7 @@ export function Footer() {
         <a href="https://www.linkedin.com/in/anshik-yadav-681664287/" target="_blank" rel="noopener noreferrer" className="p-3 rounded bg-surface border border-surface-border text-muted hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all">
           <Linkedin className="w-5 h-5" />
         </a>
-        <a href="https://github.com/gunguna1" target="_blank" rel="noopener noreferrer" className="p-3 rounded bg-surface border border-surface-border text-muted hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all">
+        <a href="https://github.com/ianshik" target="_blank" rel="noopener noreferrer" className="p-3 rounded bg-surface border border-surface-border text-muted hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all">
           <Github className="w-5 h-5" />
         </a>
         <a href="https://www.instagram.com/anshqk/" target="_blank" rel="noopener noreferrer" className="p-3 rounded bg-surface border border-surface-border text-muted hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all">

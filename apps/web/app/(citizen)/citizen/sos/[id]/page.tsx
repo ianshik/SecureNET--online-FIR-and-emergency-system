@@ -16,7 +16,7 @@ export default function SOSTrackingPage() {
   useEffect(() => {
     // Connect to real-time socket server
     const token = localStorage.getItem("token");
-    if (token) connect(token);
+    if (token) connect();
     
     // Fetch incident details
     fetchIncident();

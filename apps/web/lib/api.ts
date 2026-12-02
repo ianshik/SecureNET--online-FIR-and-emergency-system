@@ -22,7 +22,7 @@ export const fetchApi = async (endpoint: string, options: RequestInit = {}) => {
   }
 
   const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
+    ...options, // here options is spread into body , email and password and then sent to backend.
     headers,
   });
 
